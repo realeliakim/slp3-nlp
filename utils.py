@@ -7,13 +7,13 @@ COLS = ["bcv", "pos", "parse", "text", "word", "norm", "lemma"]
 
 def load_morphgnt(path=ROOT / "data" / "raw" / "sblgnt"):
     path = Path(path)
-    arquivos = sorted(path.glob("*-morphgnt.txt"))
-    if not arquivos:
+    files = sorted(path.glob("*-morphgnt.txt"))
+    if not files:
         raise FileNotFoundError(
-            f"Nenhum *-morphgnt.txt em {path}. Rode: bash data/raw/download.sh"
+            f"None *-morphgnt.txt em {path}. Run: bash data/raw/download.sh"
         )
     frames = []
-    for f in arquivos:
+    for f in files:
         book = f.name.split("-")[1]
         df = pd.read_csv(f, sep=" ", names=COLS, dtype=str, quoting=3)
         df["book"] = book
@@ -26,6 +26,5 @@ def load_morphgnt(path=ROOT / "data" / "raw" / "sblgnt"):
     return nt
 
 def strip_accents(s):
-    """Remove acentos e espíritos: λόγος -> λογος"""
     d = unicodedata.normalize("NFD", s)
     return unicodedata.normalize("NFC", "".join(c for c in d if not unicodedata.combining(c)))
